@@ -1088,6 +1088,7 @@ export default function LeadsPage() {
       <SEO
         title="Executive Leads CRM | Executive Plans"
         description="High-velocity lead acquisition, CSV management, and pipeline workflow system."
+        noIndex
       />
 
       {/* Hidden CSV Input */}

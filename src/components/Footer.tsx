@@ -171,17 +171,55 @@ export default function Footer() {
                 Sitemap
                 <div className="h-px flex-1" style={{ background: 'var(--bg-primary)', opacity: 0.2 }} />
               </h3>
-              <div className="flex flex-wrap gap-4 font-display font-bold text-lg">
-                {['Home', 'Services', 'Work', 'About'].map((route) => (
+              <div className="flex flex-wrap gap-x-5 gap-y-2.5 font-display font-bold text-lg">
+                {[
+                  { label: 'Home', to: '/' },
+                  { label: 'Services', to: '/services/websites' },
+                  { label: 'Work', to: '/work' },
+                  { label: 'Demos', to: '/demos' },
+                  { label: 'Skills', to: '/skills' },
+                  { label: 'Clients', to: '/clients' },
+                  { label: 'About', to: '/about' },
+                  { label: 'Contact', to: '/contact' },
+                ].map((item) => (
                   <Link
-                    key={route}
-                    to={route === 'Home' ? '/' : `/${route.toLowerCase()}`}
+                    key={item.to}
+                    to={item.to}
                     className="hover:opacity-70 transition-opacity"
                     style={{ color: 'var(--bg-primary)' }}
                   >
-                    {route}
+                    {item.label}
                   </Link>
                 ))}
+              </div>
+              <div className="mt-4 pt-3 flex flex-wrap items-center gap-4 font-mono text-[0.65rem] uppercase tracking-widest" style={{ borderTop: '1px solid rgba(255,255,255,0.12)' }}>
+                <Link
+                  to="/sitemap"
+                  className="hover:opacity-100 opacity-75 transition-opacity"
+                  style={{ color: 'var(--bg-primary)' }}
+                >
+                  Interactive Sitemap
+                </Link>
+                <span style={{ color: 'var(--bg-primary)', opacity: 0.3 }}>•</span>
+                <a
+                  href="/sitemap.xml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:opacity-100 opacity-75 transition-opacity"
+                  style={{ color: 'var(--bg-primary)' }}
+                >
+                  sitemap.xml
+                </a>
+                <span style={{ color: 'var(--bg-primary)', opacity: 0.3 }}>•</span>
+                <a
+                  href="/robots.txt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:opacity-100 opacity-75 transition-opacity"
+                  style={{ color: 'var(--bg-primary)' }}
+                >
+                  robots.txt
+                </a>
               </div>
             </motion.div>
           </div>

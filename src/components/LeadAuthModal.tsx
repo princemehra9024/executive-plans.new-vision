@@ -17,7 +17,7 @@ import {
   ShieldCheck,
   User as UserIcon
 } from 'lucide-react';
-import { MASTER_PASSWORD, AUTH_STORAGE_KEY } from '../utils/leadCsv';
+import { AUTH_STORAGE_KEY } from '../utils/leadCsv';
 import { loginCrmApi } from '../utils/crmApi';
 import { isFirebaseAuthConfigured } from '../lib/firebaseConfig';
 import {
@@ -254,8 +254,15 @@ export default function LeadAuthModal({ onSuccess }: LeadAuthModalProps) {
       return;
     }
 
-    // Backend offline fallback so CRM still operates on static/Firebase Hosting
-    if (trimmed === MASTER_PASSWORD) {
+    // Backend offline fallback using VITE_CRM_PASSCODE (never hardcoded in source)
+    const fallbackPasscode = String(import.meta.env.VITE_CRM_PASSCODE || '').trim();
+    if (!fallbackPasscode) {
+      setLoading(false);
+      triggerShake('CRM backend is offline and VITE_CRM_PASSCODE is not configured.');
+      return;
+    }
+
+    if (trimmed === fallbackPasscode) {
       sessionStorage.setItem(AUTH_STORAGE_KEY, 'authorized');
       setLoading(false);
       onSuccess();

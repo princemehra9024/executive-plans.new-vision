@@ -82,7 +82,6 @@ export const INITIAL_LEADS: Lead[] = [
 
 export const STORAGE_KEY = 'ep_executive_leads_db_v1';
 export const AUTH_STORAGE_KEY = 'ep_executive_crm_pass_v1';
-export const MASTER_PASSWORD = 'piyuuu27';
 
 /** Load leads from localStorage */
 export function loadSavedLeads(): Lead[] {

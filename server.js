@@ -32,7 +32,7 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
-const MASTER_PASSCODE = process.env.CRM_PASSCODE || 'piyuuu27';
+const MASTER_PASSCODE = String(process.env.CRM_PASSCODE || '').trim();
 
 // Allow requests from the Vite dev server and production origin
 const allowedOrigins = [
@@ -90,6 +90,12 @@ app.get('/api/health', (_req, res) => {
 
 // ── Auth Routes ─────────────────────────────────────────────────────────────
 app.post('/api/auth/login', (req, res) => {
+  if (!MASTER_PASSCODE) {
+    return res.status(503).json({
+      ok: false,
+      error: 'CRM_PASSCODE is not configured on the backend server.'
+    });
+  }
   const passcode = String(req.body?.passcode || '').trim();
   if (!passcode || !timingSafeMatch(passcode, MASTER_PASSCODE)) {
     return res.status(401).json({ ok: false, error: 'Invalid executive passcode.' });

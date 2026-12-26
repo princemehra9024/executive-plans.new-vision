@@ -4,7 +4,7 @@
  */
 
 import { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import SmoothScroll from './components/SmoothScroll';
 
 import Navbar from './components/Navbar';
@@ -25,6 +25,7 @@ import ContactPage from './pages/ContactPage';
 import ClientsPage from './pages/ClientsPage';
 import LeadsPage from './pages/LeadsPage';
 import DemosPage from './pages/DemosPage';
+import SitemapPage from './pages/SitemapPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
@@ -60,6 +61,7 @@ export default function App() {
         <main>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/services" element={<Navigate to="/services/websites" replace />} />
             <Route path="/services/:serviceId" element={<ServiceDetail />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/work" element={<ProjectsPage />} />
@@ -68,6 +70,7 @@ export default function App() {
             <Route path="/clients" element={<ClientsPage />} />
             <Route path="/leads" element={<LeadsPage />} />
             <Route path="/demos" element={<DemosPage />} />
+            <Route path="/sitemap" element={<SitemapPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
